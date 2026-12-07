@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#211523" />
+  <meta name="description" content="A little birthday corner made for Karuna." />
+  <title>For Karuna — Chapter 18</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #211523; --plum: #39243b; --wine: #6c344c;
+      --rose: #e9a9b5; --cream: #fff8ed; --gold: #d9b77b;
+      --muted: #c9b7c6; --sans: "DM Sans", sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(130,74,105,.24), transparent 32rem),
+        radial-gradient(ellipse at 90% 38%, rgba(185,119,112,.12), transparent 30rem),
+        var(--night);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; position: relative; z-index: 1; }
+    .topline { display:flex; justify-content:space-between; align-items:center; padding:28px 0; color:var(--muted); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; }
+    .topline .mark { color:var(--gold); font-family:var(--serif); font-size:1.1rem; letter-spacing:0; text-transform:none; }
+    .hero { min-height: 690px; display:grid; grid-template-columns: 1fr .88fr; align-items:center; gap:7%; padding:48px 0 100px; }
+    .eyebrow { color:var(--gold); font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; display:flex; align-items:center; gap:12px; }
+    .eyebrow::before { content:""; width:34px; height:1px; background:var(--gold); }
+    h1 { font:600 clamp(4rem, 8vw, 7.7rem)/.94 var(--serif); letter-spacing:-.055em; margin:28px 0 22px; }
+    h1 em { color:var(--rose); font-weight:500; }
+    .hero-copy { max-width:480px; color:#d9cbd7; line-height:1.85; font-size:1rem; }
+    .hero-note { margin-top:36px; display:flex; align-items:center; gap:16px; color:var(--muted); font-size:.8rem; }
+    .hero-note span:first-child { color:var(--gold); font-size:1.3rem; }
+    .hero-photo { position:relative; width:min(100%, 390px); justify-self:center; }
+    .hero-photo::before { content:""; position:absolute; inset:22px -18px -18px 18px; border:1px solid rgba(217,183,123,.6); border-radius:190px 190px 14px 14px; }
+    .hero-photo img { width:100%; height:520px; object-fit:cover; object-position:center 28%; border-radius:190px 190px 12px 12px; position:relative; box-shadow:0 30px 80px #100b13aa; }
+    .photo-caption { position:absolute; right:-40px; bottom:38px; background:var(--cream); color:var(--plum); padding:13px 18px; transform:rotate(-4deg); font:italic 1rem var(--serif); box-shadow:0 8px 24px #0005; }
+    .section { padding:90px 0; }
+    .section-head { text-align:center; margin:0 auto 48px; max-width:600px; }
+    .section-head .eyebrow { justify-content:center; }
+    .section-head .eyebrow::after { content:""; width:34px; height:1px; background:var(--gold); }
+    h2 { font:500 clamp(2.5rem,5vw,4.2rem)/1.1 var(--serif); margin:18px 0 12px; letter-spacing:-.035em; }
+    .section-head p { color:var(--muted); line-height:1.8; margin:0; }
+    .gallery { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:center; }
+    .gallery-card { position:relative; overflow:hidden; border:1px solid #ffffff20; background:#ffffff08; padding:10px; cursor:zoom-in; }
+    .gallery-card img { width:100%; display:block; object-fit:cover; filter:saturate(.9); transition:transform .6s ease, filter .6s ease; }
+    .gallery-card:hover img { transform:scale(1.035); filter:saturate(1.08); }
+    .gallery-card.tall img { height:560px; object-position:center 35%; }
+    .gallery-stack { display:grid; gap:22px; }
+    .gallery-card.wide img { height:260px; object-position:center 43%; }
+    .gallery-card.small img { height:275px; object-position:center 30%; }
+    .card-label { display:flex; justify-content:space-between; color:var(--muted); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; padding:12px 4px 3px; }
+    .letter-area { padding:100px 0 120px; text-align:center; background:linear-gradient(180deg, transparent, #492b4538, transparent); }
+    .envelope { width:min(100%, 590px); margin:42px auto 0; padding:36px; border:1px solid #d9b77b77; background:linear-gradient(145deg,#42283f,#2b1b30); box-shadow:0 25px 70px #0c0710a8; position:relative; }
+    .envelope::before,.envelope::after { content:"✦"; color:var(--gold); position:absolute; font-size:1.1rem; }
+    .envelope::before { top:16px; left:18px; } .envelope::after { bottom:16px; right:18px; }
+    .seal { width:52px; height:52px; display:grid; place-items:center; margin:0 auto 18px; border-radius:50%; color:#4b273a; background:var(--rose); font:1.4rem var(--serif); box-shadow:0 0 0 5px #e9a9b51c; }
+    .envelope p { color:#e3d4df; line-height:1.95; }
+    .letter { display:none; text-align:left; max-width:450px; margin:24px auto 0; animation:fade .8s ease both; }
+    .letter.show { display:block; }
+    .letter .dear { font:italic 1.5rem var(--serif); color:var(--rose); }
+    .letter p { font-size:.95rem; }
+    .sign { text-align:right; font:italic 1.3rem var(--serif); color:var(--gold); margin-top:25px; }
+    .open-btn { border:1px solid var(--gold); color:var(--cream); background:transparent; padding:14px 24px; margin-top:18px; font:600 .75rem var(--sans); letter-spacing:.15em; text-transform:uppercase; cursor:pointer; transition:.25s; }
+    .open-btn:hover { background:var(--gold); color:var(--night); transform:translateY(-2px); }
+    footer { text-align:center; padding:30px 0 45px; color:#9e8a9c; font-size:.72rem; letter-spacing:.13em; }
+    footer span { color:var(--rose); }
+    .lightbox { display:none; position:fixed; inset:0; z-index:10; background:#100b13ed; padding:30px; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(92vw,900px); max-height:86vh; object-fit:contain; box-shadow:0 20px 80px #000; }
+    .close { position:absolute; top:22px; right:28px; color:white; background:none; border:0; font-size:2rem; cursor:pointer; }
+    .spark { position:fixed; top:-20px; z-index:20; pointer-events:none; animation:fall linear forwards; color:var(--gold); }
+    @keyframes fall { to { transform:translateY(110vh) rotate(420deg); opacity:0; } }
+    @keyframes fade { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 32px, 560px); }
+      .topline { padding:20px 0; font-size:.6rem; }
+      .hero { min-height:auto; grid-template-columns:1fr; gap:52px; padding:55px 0 80px; text-align:center; }
+      .hero .eyebrow { justify-content:center; }
+      .hero .eyebrow::after { content:""; width:34px; height:1px; background:var(--gold); }
+      h1 { font-size:clamp(4rem,17vw,6rem); }
+      .hero-copy { margin:auto; font-size:.93rem; }
+      .hero-note { justify-content:center; }
+      .hero-photo { width:min(78%,340px); }
+      .hero-photo img { height:440px; }
+      .photo-caption { right:-25px; }
+      .section { padding:65px 0; }
+      .gallery { grid-template-columns:1fr; gap:16px; }
+      .gallery-card.tall img { height:460px; }
+      .gallery-stack { grid-template-columns:1fr 1fr; gap:12px; }
+      .gallery-card.wide img,.gallery-card.small img { height:220px; }
+      .card-label { font-size:.58rem; letter-spacing:.08em; }
+      .letter-area { padding:70px 0 85px; }
+      .envelope { padding:32px 22px; }
+    }
+    @media(max-width:420px) {
+      .gallery-stack { grid-template-columns:1fr; }
+      .gallery-card.wide img,.gallery-card.small img { height:260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topline">
+    <div class="mark">a little something ✳</div>
+    <div>A new chapter begins</div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">A day worth celebrating</div>
+        <h1>Happy<br><em>18th,</em><br>Karuna.</h1>
+        <p class="hero-copy">Some birthdays deserve more than a quick message. So here's a little corner of the internet, made just to celebrate you and the lovely person you are.</p>
+        <div class="hero-note"><span>✧</span><span>Here's to eighteen, and all the good things ahead.</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/karuna-portrait.webp" alt="Karuna smiling in a beautiful outfit">
+        <div class="photo-caption">Keep being your lovely self.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Little moments, lovely memories</div>
+          <h2>A gallery of <em style="color:var(--rose)">you.</em></h2>
+          <p>Because every version of you deserves to be celebrated. Tap any photo to see it a little closer.</p>
+        </div>
+        <div class="gallery">
+          <div class="gallery-card tall" data-full="assets/little-moments.webp">
+            <img src="assets/little-moments.webp" alt="A close-up portrait of Karuna">
+            <div class="card-label"><span>01 / A lovely moment</span><span>✧</span></div>
+          </div>
+          <div class="gallery-stack">
+            <div class="gallery-card wide" data-full="assets/karuna-portrait.webp">
+              <img src="assets/karuna-portrait.webp" alt="Karuna dressed up for a special day">
+              <div class="card-label"><span>02 / Simply you</span><span>♡</span></div>
+            </div>
+            <div class="gallery-card small" data-full="assets/tiny-karuna.webp">
+              <img src="assets/tiny-karuna.webp" alt="A childhood photo of Karuna">
+              <div class="card-label"><span>03 / Little beginnings</span><span>✿</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-area">
+      <div class="wrap">
+        <div class="eyebrow" style="justify-content:center">A note for your day</div>
+        <h2>One little <em style="color:var(--rose)">birthday letter.</em></h2>
+        <p style="color:var(--muted)">I saved a few words just for you.</p>
+        <div class="envelope">
+          <div class="seal">K</div>
+          <div style="font:italic 1.35rem var(--serif); color:var(--cream)">To Karuna, on turning eighteen</div>
+          <p>A small reminder that the world is a little brighter with you in it.</p>
+          <button class="open-btn" id="openLetter">Open your letter ✦</button>
+          <div class="letter" id="letter">
+            <div class="dear">Dear Karuna,</div>
+            <p>Happy 18th birthday! I hope this new chapter brings you endless reasons to smile, the courage to chase every dream, and people who make you feel as special as you truly are.</p>
+            <p>May you collect beautiful memories, discover wonderful things about yourself, and never lose that little spark that makes you <em>you</em>. Keep smiling, keep shining, and enjoy every bit of this new adventure.</p>
+            <p>And just so you know, someone out here is quietly cheering for you and wishing you nothing but the best.</p>
+            <div class="sign">Have the loveliest year ahead. ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>MADE WITH A LITTLE EXTRA CARE <span>♡</span> FOR KARUNA</footer>
+
+  <div class="lightbox" id="lightbox" aria-label="Expanded photo" role="dialog">
+    <button class="close" id="closeLightbox" aria-label="Close">×</button>
+    <img id="lightboxImage" src="" alt="Expanded birthday memory">
+  </div>
+
+  <script>
+    const openButton = document.getElementById('openLetter');
+    const letter = document.getElementById('letter');
+    let opened = false;
+    openButton.addEventListener('click', () => {
+      opened = !opened;
+      letter.classList.toggle('show', opened);
+      openButton.textContent = opened ? 'Close your letter' : 'Open your letter ✦';
+      if (opened) celebrate();
+    });
+
+    function celebrate() {
+      const symbols = ['✦', '✧', '♡', '✿', '·'];
+      for (let i = 0; i < 34; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'spark';
+        bit.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.animationDuration = (3 + Math.random() * 4) + 's';
+        bit.style.animationDelay = (Math.random() * .8) + 's';
+        bit.style.fontSize = (12 + Math.random() * 15) + 'px';
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 8500);
+      }
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImage.src = card.dataset.full;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove('open'); lightboxImage.src = ''; }
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
